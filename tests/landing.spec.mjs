@@ -111,14 +111,35 @@ test.describe('Penny landing page', () => {
     await page.goto('/');
     const link = page.locator('a.contact');
     await expect(link).toHaveAttribute('href', 'mailto:shokai@whiskey.works');
-    // Focus the link and confirm the browser paints a visible outline ring
-    // — keyboard-visible focus. :focus-visible matches outline-style solid.
-    const style = await link.evaluate((el) => {
-      el.focus();
-      const s = window.getComputedStyle(el);
-      return s.outlineStyle;
+    // Drive real keyboard focus with Tab, then assert the link is the active
+    // element, matches :focus-visible, and paints a nonzero focus ring.
+    // Programmatic el.focus() can satisfy :focus-visible even when the link
+    // is removed from the tab order (tabindex=-1), so it cannot prove the
+    // contract — the keyboard must reach the element itself.
+    await page.keyboard.press('Tab');
+    const focus = await link.evaluate((el) => {
+      return {
+        active: document.activeElement === el,
+        focusVisible: el.matches(':focus-visible'),
+        outlineWidth: parseFloat(window.getComputedStyle(el).outlineWidth),
+        outlineStyle: window.getComputedStyle(el).outlineStyle,
+        outlineColor: window.getComputedStyle(el).outlineColor,
+      };
     });
-    expect(style, 'focus paints a visible outline').not.toBe('none');
+    expect(focus.active, 'link is the active element after Tab').toBe(true);
+    expect(focus.focusVisible, 'link matches :focus-visible').toBe(true);
+    expect(
+      focus.outlineWidth,
+      'focus ring has nonzero width',
+    ).toBeGreaterThan(0);
+    expect(
+      focus.outlineStyle,
+      'focus ring is a real style, not none',
+    ).not.toBe('none');
+    expect(
+      focus.outlineColor,
+      'focus ring has a visible color',
+    ).not.toBe('rgba(0, 0, 0, 0)');
   });
 
   test('no horizontal overflow or clipped content at this viewport', async ({
