@@ -1,0 +1,1 @@
+{"name":"penny-landing","version":"1.0.0","private":true,"description":"Penny landing page — self-contained static site hosted on GitHub Pages at penny.whiskey.works.","scripts":{"test":"playwright test","test:headed":"playwright test --headed"},"devDependencies":{"@axe-core/playwright":"^4.10.0","@playwright/test":"^1.49.0","serve":"^14.2.4"}}
