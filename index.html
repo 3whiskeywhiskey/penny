@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Penny — a personal grocer for one household</title>
+<title>Penny — a household grocery assistant in alpha</title>
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGklEQVR42mP49e3df0oww6gBowaMGjBcDAAAXkfdLi1FeDwAAAAASUVORK5CYII=">
 <style>
 :root{
@@ -61,24 +61,24 @@ a.contact:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;border-
 <div class="wrap">
 <header>
 <h1>Penny</h1>
-<p class="tagline">A personal grocer for one household.</p>
-<span class="status">Private beta · one household</span>
+<p class="tagline">A household grocery assistant, moving toward a productized service.</p>
+<span class="status">Alpha · limited access</span>
 </header>
 
 <section id="about">
-<p class="lead">Penny is a household grocery assistant that compares prices and unit costs across Ingles, Kroger, and Walmart. It currently serves one household and is not available to the public.</p>
+<p class="lead">Penny is a household grocery assistant in alpha. It is not generally available: access is limited while the service takes shape. Penny is moving toward a productized service for households &mdash; helping a household compare grocery options and unit costs, make value-aware choices, and carry relevant pantry and shopping context through an ongoing assistant relationship.</p>
 </section>
 
 <section id="how">
 <h2>What Penny does</h2>
-<p>For each item the household asks about, Penny searches the catalog of every available grocery source and lays the results side by side. Unit prices are computed only when the package size can be read from the product name; when the size is not readable, the unit price is omitted rather than guessed.</p>
+<p>For each item a household asks about, Penny searches the configured catalog sources that are available and entitled for that household &mdash; not every retailer unconditionally &mdash; and lays the results side by side. Unit prices are computed only when the package size can be read from the product name; when the size is not readable, the unit price is omitted rather than guessed.</p>
 <p>A &ldquo;best value&rdquo; note is applied only among at least two comparable, buyable options that share the same unit &mdash; never to a lone product, and never to something the store does not carry or has marked out of stock.</p>
-<p>Penny surfaces a short set of compact text cards in the household conversation: each card carries the product name, its price, the unit price where available, a best-value note where applicable, and a product link when one exists.</p>
+<p>Penny surfaces a curated set of up to four compact text cards in the household conversation: each card carries the product name, its price, the unit price where available, a best-value note where applicable, and a product link when one exists. The cards are text only &mdash; no product images are shown.</p>
 
 <div class="cols">
 <div class="card">
 <h3>Ingles</h3>
-<p>Pickup, via Freshop. A free, everyday catalog source.</p>
+<p>Pickup, via Freshop. A free, everyday catalog source. Availability depends on the adapter and the household.</p>
 </div>
 <div class="card">
 <h3>Kroger</h3>

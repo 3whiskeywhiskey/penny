@@ -5,7 +5,7 @@ Penny — a household grocery assistant. Landing page.
 This repository hosts the public Penny landing page on GitHub Pages at
 **https://penny.whiskey.works/**. The page is a single self-contained
 `index.html` (inline CSS, data-URI favicon, no scripts, no external resources)
-describing a private beta for one household.
+describing Penny as a household grocery assistant in alpha, with limited access.
 
 ## Local verification
 
@@ -16,9 +16,11 @@ npm test
 ```
 
 The Playwright suite serves `index.html` locally and checks the
-content/public-readiness contract, the approved single mailto anchor, zero
-external document requests, automated color-contrast, keyboard-visible focus,
-and layout at 390×844 and 1280×900 (no horizontal overflow or clipped content).
+alpha-stage content contract (alpha status, limited access, productized
+household-service direction, household value, and truthful retailer comparison
+behavior), the approved single mailto anchor, zero external document requests,
+automated color-contrast, keyboard-visible focus, and layout at 390×844 and
+1280×900 (no horizontal overflow or clipped content).
 
 ## Live verification
 
