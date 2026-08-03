@@ -1,32 +1,31 @@
 import { test, expect } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 
-// Focused acceptance for the Penny landing page (issue #61).
-// These tests are deliberately self-contained: they mirror the observable
-// content contract settled and independently reviewed under pantrybot #59/#60,
+// Focused acceptance for the Penny landing page (issue #64).
+// These tests are deliberately self-contained: they protect the durable
+// product, privacy, and accessibility boundaries of the Penny landing page
 // without porting pantrybot route-precedence tests (the page is off the app).
 //
+// The content contract is checked against RENDERED body text, so a hidden
+// comment or serialized HTML may not satisfy a required-fact check. The tests
+// deliberately do not lock the page to a canned marketing paragraph: they guard
+// durable facts and safety boundaries and leave the editor room to write well.
 // Each project (mobile-390, desktop-1280) runs the full file, so layout
 // assertions exercise both required viewports.
 
-// Required alpha-stage product / operator / privacy text — the content contract.
-// Mirrors the observable copy settled under pantrybot #63 (alpha reposition),
-// without porting pantrybot route-precedence tests (the page is off the app).
+// Durable visible facts the page must state: the product, its alpha/limited
+// stage, the configured/available Ingles/Kroger/Walmart coverage, conditional
+// unit pricing, same-unit buyable best-value, the compact text-card format and
+// its absence of images, and the operator/contact and privacy facts. These are
+// factual boundaries, not a phrase lock.
 const REQUIRED = [
   'Penny',
   'Alpha · limited access',
-  'in alpha',
-  'not generally available',
-  'productized service',
-  'households',
-  'compare grocery options and unit costs',
-  'value-aware choices',
-  'pantry and shopping context',
-  'ongoing assistant relationship',
+  'household',
   'Ingles',
   'Kroger',
   'Walmart',
-  'configured catalog sources',
+  'available',
   'unit price',
   'best value',
   'up to four',
@@ -41,41 +40,81 @@ const REQUIRED = [
   'order history',
 ];
 
-// Forbidden content: connector/onboarding, affiliate, public-signup, scripts,
-// forms, external resources, and the retired private-beta/single-household
-// framing plus any prospective-alpha-user attribution. Matches the #63
-// negative contract (extends #60).
-const FORBIDDEN = [
+// Forbidden VISIBLE copy: internal strategy/positioning language, prospective
+// affiliation, public-signup/enrollment, guarantees, testimonials/endorsements,
+// connector/onboarding, and the retired private-beta/single-household framing.
+// These are editorial safety boundaries, checked against rendered text.
+const FORBIDDEN_COPY = [
+  'moving toward',
+  'productized service',
+  'productized',
+  'value-aware',
+  'ongoing assistant',
+  'assistant relationship',
+  'service takes shape',
+  'metered source',
+  'deliberate price comparisons',
+  'available and entitled',
+  'service model',
+  'product journey',
+  'solution',
+  'offering',
+  'runbgp',
+  'prospective user',
+  'prospective',
+  'testimonial',
+  'endorsement',
+  'affiliate',
+  'enroll',
+  'signup',
+  'sign up',
+  'waitlist',
+  'wait list',
+  'get started',
+  'guaranteed savings',
+  'savings guarantee',
+  'guaranteed',
+  'private beta',
+  'one household',
   'connector',
   'connect',
   '/mcp',
   'OAuth',
   'Claude',
-  'affiliate',
   'amazon',
-  'get started',
-  'waitlist',
-  'sign up',
+];
+
+// Forbidden markup: the page must stay a self-contained static document with no
+// client-side scripting, no forms, and no telephone link. Checked against the
+// serialized HTML so an inline script or hidden form cannot slip through.
+const FORBIDDEN_MARKUP = [
   '<script',
   '<form',
   'tel:',
-  'private beta',
-  'one household',
-  'runbgp',
 ];
 
 test.describe('Penny landing page', () => {
   test('content and public-readiness contract', async ({ page }) => {
     await page.goto('/');
-    const html = await page.content();
+    // Assert against rendered body text: a serialized HTML comment or hidden
+    // node must not satisfy a required-fact check, and editorial prohibitions
+    // are about what a reader actually sees.
+    const text = (await page.locator('body').innerText()).toLowerCase();
     for (const want of REQUIRED) {
-      expect(html, `body must contain ${JSON.stringify(want)}`).toContain(want);
+      expect(text, `rendered text must contain ${JSON.stringify(want)}`).toContain(want.toLowerCase());
     }
-    const lower = html.toLowerCase();
-    for (const bad of FORBIDDEN) {
+    const lower = text;
+    for (const bad of FORBIDDEN_COPY) {
       expect(
         lower,
-        `body must not contain ${JSON.stringify(bad)}`,
+        `rendered text must not contain ${JSON.stringify(bad)}`,
+      ).not.toContain(bad.toLowerCase());
+    }
+    const html = (await page.content()).toLowerCase();
+    for (const bad of FORBIDDEN_MARKUP) {
+      expect(
+        html,
+        `document must not contain ${JSON.stringify(bad)}`,
       ).not.toContain(bad.toLowerCase());
     }
   });
