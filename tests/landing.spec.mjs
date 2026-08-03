@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 
-// Focused acceptance for the Penny landing page (issue #64).
+// Focused acceptance for the Penny landing page (issue #67).
 // These tests are deliberately self-contained: they protect the durable
 // product, privacy, and accessibility boundaries of the Penny landing page
 // without porting pantrybot route-precedence tests (the page is off the app).
@@ -13,12 +13,32 @@ import { AxeBuilder } from '@axe-core/playwright';
 // Each project (mobile-390, desktop-1280) runs the full file, so layout
 // assertions exercise both required viewports.
 
-// Durable visible facts the page must state: the product, its alpha/limited
-// stage, the configured/available Ingles/Kroger/Walmart coverage, conditional
-// unit pricing, same-unit buyable best-value, the compact text-card format and
-// its absence of images, and the operator/contact and privacy facts. These are
-// factual boundaries, not a phrase lock.
+// Durable visible facts the page must state. Two layers:
+//   1. The personal-grocer hierarchy (issue #67): Penny as a personal grocer
+//      with household memory, the pantry-to-basket walk, explicit approval,
+//      and the orderer handoff.
+//   2. Truthful catalog/privacy facts carried over from #64–#66: the
+//      configured/available Ingles/Kroger/Walmart coverage, conditional unit
+//      pricing, same-unit buyable best-value, the compact text-card format and
+//      its absence of images, the Amazon-in-development note, and the
+//      operator/contact and privacy facts.
+// These are factual boundaries, not a phrase lock.
 const REQUIRED = [
+  // Personal-grocer hierarchy (must precede the catalog facts in render order).
+  'personal grocer',
+  'remembers',
+  'the names people use',
+  'rhythm',
+  'blank list',
+  'conversation',
+  'confirm',
+  'decline',
+  'correct',
+  'reads the assembled basket back',
+  'rough total',
+  'say yes',
+  'prepare the handoff',
+  // Catalog / product facts (supporting evidence, not the headline).
   'Penny',
   'Alpha · limited access',
   'household',
@@ -32,22 +52,24 @@ const REQUIRED = [
   'text cards',
   'product link',
   'no product images',
+  // Amazon status (secondary).
+  'Amazon, in development',
+  'application to Amazon’s affiliate program',
+  'Amazon search and pricing are not live',
+  // Privacy / operator / contact.
   'Yoseatsume Shokai LLC',
   'shokai@whiskey.works',
   'no cookies',
   'pantry items',
   'prices',
   'order history',
-  'Amazon, in development',
-  'application to Amazon’s affiliate program',
-  'Amazon search and pricing are not live',
 ];
 
 // Forbidden VISIBLE copy: internal strategy/positioning language, prospective
 // affiliation, public-signup/enrollment, guarantees, testimonials/endorsements,
-// legal/approval claims, connector/onboarding, and the retired
-// private-beta/single-household framing. These are editorial safety
-// boundaries, checked against rendered text.
+// legal/approval claims, connector/onboarding, unsupported-capability claims,
+// and the retired private-beta/single-household framing. These are editorial
+// safety boundaries, checked against rendered text.
 const FORBIDDEN_COPY = [
   'moving toward',
   'productized service',
@@ -97,6 +119,25 @@ const FORBIDDEN_COPY = [
   '/mcp',
   'OAuth',
   'Claude',
+  // Unsupported-capability claims: the page must not assert that Penny
+  // autonomously initiates outreach, schedules the conversation, orders
+  // automatically, or completes checkout on the shopper's behalf. The page
+  // may (and does) state these as things Penny does NOT do; the affirmative
+  // overclaim forms below must not appear.
+  'autonomously',
+  'unsolicited',
+  'outreach',
+  'schedules the conversation',
+  'auto-order',
+  'auto order',
+  'automatically orders',
+  'automatically order',
+  'places the order automatically',
+  'completes checkout automatically',
+  'checkout complete',
+  'order placed automatically',
+  'universal retailer coverage',
+  'guaranteed availability',
 ];
 
 // Forbidden markup: the page must stay a self-contained static document with no
@@ -106,6 +147,21 @@ const FORBIDDEN_MARKUP = [
   '<script',
   '<form',
   'tel:',
+];
+
+// Markers for the required conceptual hierarchy order (issue #67). Each entry
+// is a substring of rendered body text; the test asserts the index of each
+// marker strictly increases in the listed order. The personal-grocer/memory
+// story must lead, the basket-approval/handoff flow follows, the current
+// Ingles/Kroger/Walmart comparison facts come next, and the Amazon-in-
+// development note closes the hierarchy.
+const HIERARCHY_ORDER = [
+  'personal grocer',
+  'blank list',
+  'reads the assembled basket back',
+  'prepare the handoff',
+  'Ingles',
+  'Amazon, in development',
 ];
 
 test.describe('Penny landing page', () => {
@@ -131,6 +187,27 @@ test.describe('Penny landing page', () => {
         html,
         `document must not contain ${JSON.stringify(bad)}`,
       ).not.toContain(bad.toLowerCase());
+    }
+  });
+
+  test('conceptual hierarchy order: grocer/memory precedes comparison precedes Amazon status', async ({ page }) => {
+    await page.goto('/');
+    const text = (await page.locator('body').innerText()).toLowerCase();
+    // Every hierarchy marker must render; then they must appear in the
+    // specified order — the personal-grocer story leads, the current-store
+    // comparison facts support it, and the Amazon-in-development note closes.
+    let prev = -1;
+    for (const marker of HIERARCHY_ORDER) {
+      const idx = text.indexOf(marker.toLowerCase());
+      expect(
+        idx,
+        `hierarchy marker ${JSON.stringify(marker)} must render in body text`,
+      ).toBeGreaterThan(-1);
+      expect(
+        idx,
+        `${JSON.stringify(marker)} (idx ${idx}) must follow the prior hierarchy marker (idx ${prev})`,
+      ).toBeGreaterThan(prev);
+      prev = idx;
     }
   });
 
