@@ -38,6 +38,9 @@ const REQUIRED = [
   'pantry items',
   'prices',
   'order history',
+  'Amazon, in development',
+  'application to Amazon’s affiliate program',
+  'Amazon search and pricing are not live',
 ];
 
 // Forbidden VISIBLE copy: internal strategy/positioning language, prospective
@@ -65,7 +68,6 @@ const FORBIDDEN_COPY = [
   'prospective',
   'testimonial',
   'endorsement',
-  'affiliate',
   'enroll',
   'signup',
   'sign up',
@@ -86,13 +88,15 @@ const FORBIDDEN_COPY = [
   'in partnership with',
   'endorsed by',
   'backed by',
+  'As an Amazon Associate',
+  'affiliate approval',
+  'approved for the Amazon affiliate program',
   'one household',
   'connector',
   'connect',
   '/mcp',
   'OAuth',
   'Claude',
-  'amazon',
 ];
 
 // Forbidden markup: the page must stay a self-contained static document with no
