@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Penny — compare grocery prices across your stores</title>
+<title>Penny — a personal grocer that remembers the household</title>
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGklEQVR42mP49e3df0oww6gBowaMGjBcDAAAXkfdLi1FeDwAAAAASUVORK5CYII=">
 <style>
 :root{
@@ -61,19 +61,27 @@ a.contact:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;border-
 <div class="wrap">
 <header>
 <h1>Penny</h1>
-<p class="tagline">Compare what you buy, not just the sticker price.</p>
+<p class="tagline">A personal grocer that remembers the household.</p>
 <span class="status">Alpha &middot; limited access</span>
 </header>
 
 <section id="about">
-<p class="lead">Grocery prices move around &mdash; between stores, and between differently sized packages of the same thing. Penny does the math a careful shopper would: it gathers the relevant options from each store you use, works out what each one really costs per ounce or per count, and lays the choices side by side. Then it keeps your pantry and shopping context between questions, so the next comparison starts where the last one left off.</p>
-<p class="lead">It is a household tool, not a price scraper that forgets you the moment it answers.</p>
+<p class="lead">Penny is a personal grocer with an ongoing memory of the household. It remembers what that household buys, the names people use for things, and the rhythm those items tend to run out on. So when it is time to shop, the work starts from what happened last time &mdash; not from a blank list.</p>
+<p class="lead">A grocery list starts from zero. Penny starts from what your household already did, and what it is likely to need next.</p>
 </section>
 
-<section id="how">
-<h2>How it compares</h2>
-<p>Ask about an item, and Penny searches the stores set up for your household &mdash; Ingles, Kroger, and Walmart, whichever you have and whichever are available. Where it can read the package size from the product name, it shows the unit price; where it cannot, it leaves that out rather than guess.</p>
-<p>When at least two buyable options share the same unit, Penny marks the cheaper one as the best value. A lone product, something the store does not carry, or an out-of-stock item never gets that note &mdash; there is nothing honest to compare it against.</p>
+<section id="walk">
+<h2>From pantry to basket</h2>
+<p>In a shopping conversation, Penny brings forward the things that may be due: items running low, ones that have lapsed since they were last bought, what is in season, and whatever else is relevant to the household. It does this when you talk with it &mdash; it does not start a conversation on its own.</p>
+<p>From there you react. Confirm the things you want, decline the ones you don&rsquo;t, correct a guess, or add something Penny didn&rsquo;t mention. You are never handed a finished list and told to accept it whole.</p>
+<p>Where a choice between products would actually help, Penny compares honest options across the stores set up for the household. Where comparison adds nothing, it just records what you asked for.</p>
+<p>Before anything moves, Penny reads the assembled basket back in your words, grouped by kind of thing, with a rough total. Nothing is ordered until you say yes. Only after that clear approval does Penny route the items and prepare the handoff to whoever places the orders. It does not complete checkout for you.</p>
+</section>
+
+<section id="today">
+<h2>What works today</h2>
+<p>Catalog search is limited to the stores configured for the household and currently available: Ingles, Kroger, and Walmart, whichever you have and whichever are available. Penny does not imply coverage beyond those.</p>
+<p>Where it can read the package size from the product name, it shows the unit price; where it cannot, it leaves that out rather than guess. When at least two buyable options share the same unit, Penny marks the cheaper one as the best value. A lone product, something the store does not carry, or an out-of-stock item never gets that note &mdash; there is nothing honest to compare it against.</p>
 <p>The answer comes back as a short list of up to four text cards: the product name, its price, the unit price where it applies, a best-value note where it earns one, and a product link when one exists &mdash; with no product images, just the facts at a glance.</p>
 
 <div class="cols">
@@ -94,7 +102,7 @@ a.contact:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;border-
 
 <section id="amazon">
 <h2>Amazon, in development</h2>
-<p>Penny’s Amazon catalog work is being developed as part of an application to Amazon’s affiliate program. Amazon search and pricing are not live in Penny today; current comparisons still come from the Ingles, Kroger, and Walmart stores set up for the household.</p>
+<p>Penny&rsquo;s Amazon catalog work is being developed as part of an application to Amazon&rsquo;s affiliate program. Amazon search and pricing are not live in Penny today; current comparisons still come from the Ingles, Kroger, and Walmart stores set up for the household.</p>
 </section>
 
 <section id="privacy">
