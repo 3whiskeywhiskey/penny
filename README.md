@@ -15,12 +15,14 @@ npx playwright install chromium
 npm test
 ```
 
-The Playwright suite serves `index.html` locally and checks the
-alpha-stage content contract (alpha status, limited access, productized
-household-service direction, household value, and truthful retailer comparison
-behavior), the approved single mailto anchor, zero external document requests,
-automated color-contrast, keyboard-visible focus, and layout at 390×844 and
-1280×900 (no horizontal overflow or clipped content).
+The Playwright suite serves `index.html` locally and checks the durable
+content contract: Penny as a household grocery assistant in alpha with limited
+access, comparison across the configured and available Ingles, Kroger, and
+Walmart sources, package-size-dependent unit pricing, same-unit buyable
+best-value notes, compact text result cards without product images, the
+approved single mailto anchor, zero external document requests, automated
+color-contrast, keyboard-visible focus, and layout at 390×844 and 1280×900
+(no horizontal overflow or clipped content).
 
 ## Live verification
 

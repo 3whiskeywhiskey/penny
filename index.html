@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Penny — a household grocery assistant in alpha</title>
+<title>Penny — compare grocery prices across your stores</title>
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGklEQVR42mP49e3df0oww6gBowaMGjBcDAAAXkfdLi1FeDwAAAAASUVORK5CYII=">
 <style>
 :root{
@@ -61,39 +61,40 @@ a.contact:focus-visible{outline:2px solid var(--leaf);outline-offset:3px;border-
 <div class="wrap">
 <header>
 <h1>Penny</h1>
-<p class="tagline">A household grocery assistant, moving toward a productized service.</p>
-<span class="status">Alpha · limited access</span>
+<p class="tagline">Find the better grocery price &mdash; once you account for the box it comes in.</p>
+<span class="status">Alpha &middot; limited access</span>
 </header>
 
 <section id="about">
-<p class="lead">Penny is a household grocery assistant in alpha. It is not generally available: access is limited while the service takes shape. Penny is moving toward a productized service for households &mdash; helping a household compare grocery options and unit costs, make value-aware choices, and carry relevant pantry and shopping context through an ongoing assistant relationship.</p>
+<p class="lead">Grocery prices move around &mdash; between stores, and between differently sized packages of the same thing. Penny does the math a careful shopper would: it gathers the relevant options from each store you use, works out what each one really costs per ounce or per count, and lays the choices side by side. Then it keeps your pantry and shopping context between questions, so the next comparison starts where the last one left off.</p>
+<p class="lead">It is a household tool, not a price scraper that forgets you the moment it answers.</p>
 </section>
 
 <section id="how">
-<h2>What Penny does</h2>
-<p>For each item a household asks about, Penny searches the configured catalog sources that are available and entitled for that household &mdash; not every retailer unconditionally &mdash; and lays the results side by side. Unit prices are computed only when the package size can be read from the product name; when the size is not readable, the unit price is omitted rather than guessed.</p>
-<p>A &ldquo;best value&rdquo; note is applied only among at least two comparable, buyable options that share the same unit &mdash; never to a lone product, and never to something the store does not carry or has marked out of stock.</p>
-<p>Penny surfaces a curated set of up to four compact text cards in the household conversation: each card carries the product name, its price, the unit price where available, a best-value note where applicable, and a product link when one exists. The cards are text only &mdash; no product images are shown.</p>
+<h2>How it compares</h2>
+<p>Ask about an item, and Penny searches the stores set up for your household &mdash; Ingles, Kroger, and Walmart, whichever you have and whichever are available. Where it can read the package size from the product name, it shows the unit price; where it cannot, it leaves that out rather than guess.</p>
+<p>When at least two buyable options share the same unit, Penny marks the cheaper one as the best value. A lone product, something the store does not carry, or an out-of-stock item never gets that note &mdash; there is nothing honest to compare it against.</p>
+<p>The answer comes back as a short list of up to four text cards: the product name, its price, the unit price where it applies, a best-value note where it earns one, and a product link when one exists &mdash; with no product images, just the facts at a glance.</p>
 
 <div class="cols">
 <div class="card">
 <h3>Ingles</h3>
-<p>Pickup, via Freshop. A free, everyday catalog source. Availability depends on the adapter and the household.</p>
+<p>Pickup. Penny shows whether an item is in stock at your store or not carried there.</p>
 </div>
 <div class="card">
 <h3>Kroger</h3>
-<p>Delivery, via the native Kroger API. Fulfillment is item-dependent and flagged per product.</p>
+<p>Delivery. Penny compares the prices Kroger lists for each item.</p>
 </div>
 <div class="card">
 <h3>Walmart</h3>
-<p>Delivery, via SerpApi. A metered source used for deliberate price comparisons.</p>
+<p>Delivery. Penny flags each item as in stock or temporarily out.</p>
 </div>
 </div>
 </section>
 
 <section id="privacy">
 <h2>Privacy</h2>
-<p>This page uses no cookies, no analytics, and no third-party trackers. To provide the assistant, Penny stores the household&rsquo;s pantry items, the retailer prices it compares, and the household&rsquo;s shopping and order history.</p>
+<p>This page uses no cookies, no analytics, and no third-party trackers. To do its work, Penny stores your pantry items, the store prices it compares, and your shopping and order history.</p>
 </section>
 
 <footer class="foot">
