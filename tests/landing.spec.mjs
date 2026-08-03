@@ -42,8 +42,9 @@ const REQUIRED = [
 
 // Forbidden VISIBLE copy: internal strategy/positioning language, prospective
 // affiliation, public-signup/enrollment, guarantees, testimonials/endorsements,
-// connector/onboarding, and the retired private-beta/single-household framing.
-// These are editorial safety boundaries, checked against rendered text.
+// legal/approval claims, connector/onboarding, and the retired
+// private-beta/single-household framing. These are editorial safety
+// boundaries, checked against rendered text.
 const FORBIDDEN_COPY = [
   'moving toward',
   'productized service',
@@ -75,6 +76,16 @@ const FORBIDDEN_COPY = [
   'savings guarantee',
   'guaranteed',
   'private beta',
+  // Legal / approval claims: the page must not assert endorsement,
+  // certification, partnership, or regulatory approval it does not have.
+  'approved by',
+  'officially approved',
+  'certified',
+  'licensed by',
+  'partnered with',
+  'in partnership with',
+  'endorsed by',
+  'backed by',
   'one household',
   'connector',
   'connect',
