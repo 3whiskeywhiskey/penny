@@ -9,28 +9,42 @@ import { AxeBuilder } from '@axe-core/playwright';
 // Each project (mobile-390, desktop-1280) runs the full file, so layout
 // assertions exercise both required viewports.
 
-// Required product/operator/privacy text — the public-readiness contract.
+// Required alpha-stage product / operator / privacy text — the content contract.
+// Mirrors the observable copy settled under pantrybot #63 (alpha reposition),
+// without porting pantrybot route-precedence tests (the page is off the app).
 const REQUIRED = [
   'Penny',
-  'A personal grocer for one household.',
-  'Private beta',
-  'one household',
+  'Alpha · limited access',
+  'in alpha',
+  'not generally available',
+  'productized service',
+  'households',
+  'compare grocery options and unit costs',
+  'value-aware choices',
+  'pantry and shopping context',
+  'ongoing assistant relationship',
   'Ingles',
   'Kroger',
   'Walmart',
+  'configured catalog sources',
   'unit price',
   'best value',
+  'up to four',
   'text cards',
   'product link',
+  'no product images',
   'Yoseatsume Shokai LLC',
   'shokai@whiskey.works',
+  'no cookies',
   'pantry items',
   'prices',
   'order history',
 ];
 
 // Forbidden content: connector/onboarding, affiliate, public-signup, scripts,
-// forms, external resources. Matches the #60 negative contract.
+// forms, external resources, and the retired private-beta/single-household
+// framing plus any prospective-alpha-user attribution. Matches the #63
+// negative contract (extends #60).
 const FORBIDDEN = [
   'connector',
   'connect',
@@ -45,6 +59,9 @@ const FORBIDDEN = [
   '<script',
   '<form',
   'tel:',
+  'private beta',
+  'one household',
+  'runbgp',
 ];
 
 test.describe('Penny landing page', () => {
